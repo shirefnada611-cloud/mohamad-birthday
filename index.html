@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>MOHAMED — The Birthday Archive</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap');
+:root{--gold:#e8c98b;--cream:#f8f1e5;--muted:#b8c1d2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:'Cairo',Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -10%,#263754 0,#101a2c 36%,#080c16 75%);padding:18px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(1px 1px at 15% 20%,#fff 99%,transparent),radial-gradient(1px 1px at 75% 14%,#fff 99%,transparent),radial-gradient(1px 1px at 44% 66%,#fff 99%,transparent);background-size:230px 230px}
+.shell{width:min(100%,680px);margin:18px auto;position:relative}
+.topline{display:flex;justify-content:space-between;color:#aebbd0;font-size:10px;letter-spacing:2px;margin:0 6px 14px}
+.seal,.tag{border:1px solid #88704d;color:var(--gold);padding:6px 11px;border-radius:99px;font-size:10px}
+.card{position:relative;border:1px solid #e8c98b55;border-radius:27px;padding:clamp(22px,6vw,46px);background:linear-gradient(145deg,rgba(24,36,57,.98),rgba(10,16,29,.99));box-shadow:0 26px 90px #0009,inset 0 1px 0 #ffffff12;overflow:hidden}
+.card:before{content:"";position:absolute;inset:9px;border:1px solid #e8c98b18;border-radius:20px;pointer-events:none}
+.hidden{display:none!important}.center{text-align:center}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:800}
+h1{font-family:'Playfair Display','Cairo',serif;font-size:clamp(36px,9vw,62px);color:var(--gold);margin:16px 0 8px}
+h2{font-size:clamp(21px,5vw,28px);margin:8px 0 14px;color:#fff}
+p{color:var(--muted);line-height:2;font-size:15px}
+.big-icon{font-size:42px;margin:12px}
+.ornament{color:var(--gold);margin:22px}
+.panel{background:#0b1322;border:1px solid #ffffff18;border-radius:17px;padding:18px;margin:18px 0}
+.label{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:800}
+.fact{font-size:18px;font-weight:700;line-height:1.8;margin-top:8px}
+button{font-family:inherit;cursor:pointer;border:1px solid #e8c98b88;border-radius:14px;padding:13px 18px;font-size:15px;font-weight:800;color:#101827;background:linear-gradient(135deg,#f4dfb4,#c7a36c);width:100%;margin-top:12px}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button.option{background:#18253b;color:#f6ead4;border:1px solid #69768c;text-align:right}
+button.option:hover{border-color:var(--gold);background:#263650}
+button.ghost{color:var(--cream);background:#ffffff08;border:1px solid #ffffff2c}
+.progress{display:flex;gap:6px;margin-bottom:20px}
+.progress span{height:3px;flex:1;border-radius:10px;background:#34435b}
+.progress span.on{background:var(--gold);box-shadow:0 0 12px #e8c98b77}
+#feedback{min-height:28px;color:var(--gold);font-size:13px;text-align:center}
+.letter{background:linear-gradient(145deg,#f5ecd9,#e6d5b5);color:#263044;border-radius:16px;padding:clamp(18px,5vw,30px);text-align:right;line-height:2.15;font-size:15px}
+.letter:before{content:"A NOTE FOR YOU";display:block;direction:ltr;text-align:left;font:700 10px 'Playfair Display',serif;letter-spacing:2px;color:#967343;border-bottom:1px solid #b99c6b;padding-bottom:12px;margin-bottom:16px}
+.footer{font-size:10px;color:#8491a8;text-align:center;margin:18px}
+.stamp{display:inline-block;border:1px solid #b99155;color:var(--gold);padding:8px 14px;transform:rotate(-4deg);font-size:10px;letter-spacing:2px}
+.confetti{position:fixed;top:-15px;width:7px;height:12px;pointer-events:none;animation:fall 3.8s linear forwards;z-index:10}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:.1}}
+.fade{animation:fade .45s ease both}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+#celebration{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:radial-gradient(circle at 50% 40%,#27334a 0,#0a0e18 58%,#03050a 100%);overflow:hidden}
+#celebration.show{display:grid;animation:cinFade .8s ease both}
+#fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cele-wrap{position:relative;z-index:2;text-align:center;width:min(100%,560px);padding:34px 22px;border:1px solid #d8b77788;border-radius:28px;background:linear-gradient(145deg,#18243aee,#080d18f2);box-shadow:0 0 90px #d6b36a22,inset 0 0 35px #d6b36a0b}
+.cele-wrap:before{content:"";position:absolute;inset:9px;border:1px solid #e8c98b28;border-radius:21px;pointer-events:none}
+.cele-kicker{font-size:10px;letter-spacing:4px;color:#e8c98b;font-weight:800}
+.cele-crown{font-size:42px;margin:12px 0;filter:drop-shadow(0 0 18px #e8c98b99);animation:floatCrown 2.5s ease-in-out infinite}
+.cele-title{font:700 clamp(36px,10vw,64px)/1.05 'Playfair Display',serif;color:#f0d49b;margin:10px 0;text-shadow:0 0 25px #e8c98b55}
+.cele-name{font-size:clamp(22px,6vw,34px);font-weight:900;color:#fff;margin:12px 0}
+.cele-copy{color:#c7d0df;line-height:2;font-size:14px}
+.cele-divider{color:#e8c98b;letter-spacing:8px;margin:18px}
+.cele-close{position:relative;z-index:3;max-width:300px}
+@keyframes cinFade{from{opacity:0}to{opacity:1}}
+@keyframes floatCrown{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+
+</style></head>
+<body><main class="shell">
+<div class="topline"><span>THE PERSONAL ARCHIVE · BIRTHDAY EDITION</span><span class="seal">PRIVATE FILE № 001</span></div>
+
+<section class="card center fade" id="intro">
+ <div class="eyebrow">A BIRTHDAY EXPERIENCE</div><div class="big-icon">✦</div>
+ <div class="eyebrow">AN UNEXPECTED SURPRISE FOR</div><h1>MOHAMED</h1>
+ <div class="ornament">✧</div><h2>مش كل الناس بتبقى مجرد صدفة...</h2>
+ <p>في ناس بتدخل حياتنا من باب عادي،<br>وبعدها تكتشف إنها بقت من الحاجات الغالية فيها.</p>
+ <div class="panel"><div class="label">ACCESS LEVEL</div><div class="fact">مسموح بالدخول لصاحب الملف فقط 😎</div></div>
+ <button onclick="startQuiz()">افتح الملف السري ↗</button>
+ <div class="footer">PLEASE ENJOY YOUR DAY · AND DON'T GET TOO PROUD 😂</div>
+</section>
+
+<section class="card hidden" id="quiz">
+ <div class="progress" id="progress"></div>
+ <div class="eyebrow" id="chapter">CHAPTER 01 · THE BEGINNING</div>
+ <h2 id="qtitle">نبدأ من أول الحكاية 🎓</h2>
+ <p id="qintro">سؤال بسيط قبل ما نكمل المهمة...</p>
+ <div class="panel"><div class="label" id="qnumber">QUESTION 01</div><div class="fact" id="question"></div></div>
+ <div id="answers"></div><p id="feedback"></p>
+</section>
+
+<section class="card hidden" id="reveal">
+ <div class="progress"><span class="on"></span><span class="on"></span><span></span></div>
+ <div class="eyebrow">THE FINAL REVEAL</div><div class="big-icon center">🔐</div>
+ <h2 class="center">تم فتح الملف بالكامل</h2>
+ <div class="panel"><div class="label">A LITTLE REMINDER</div>
+ <div class="fact">مش لازم نكون نعرف بعض من سنين عشان حد يبقى غالي...</div>
+ <p>في ناس بتثبت مكانتها بالمواقف، بالجدعنة، وبوجودها وقت ما نحتاجها. وإنت من الناس دي.</p></div>
+ <p class="center">بس لسه فيه أهم جزء في الملف... 👀</p>
+ <button onclick="go('letter')">افتح آخر مفاجأة 💌</button>
+</section>
+
+<section class="card hidden" id="letter">
+ <div class="progress"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+ <div class="center"><div class="stamp">FINAL DISCLOSURE</div><h1 style="font-size:clamp(32px,8vw,52px)">HAPPY BIRTHDAY</h1><h2>كل سنة وإنت طيب يا محمد ❤️</h2></div>
+ <div class="letter">
+ كل سنة وإنت طيب يا محمد يا صاحبي وأخويا ❤️😂<br><br>
+ كل سنة وإنت جدع وابن أصول، وكل سنة وإنت من الناس اللي أنا بجد مبسوطة إن الجامعة عرّفتني عليهم، رغم إنك ساعات بتحتاج صبر طويل في التعامل معاك 😂<br><br>
+ بعيدًا عن الهزار، إنت من الناس الغالية جدًا عندي، واللي وجودها في الحياة نعمة، ومهما اتكلمت مش هوفيك حقك ولا حق جدعنتك ووقفتك.<br><br>
+ ربنا يفرح قلبك ويحققلك كل اللي نفسك فيه، وأشوفك دايمًا ناجح ومبسوط ومرتاح البال، وتفضل كده أخ وسند وصاحب جدع.<br><br>
+ وعايزة أقولك إنك محظوظ جدًا إن عندك أخت زيي، فحاول تقدّر النعمة دي 😂😂<br><br>
+ كل سنة وإنت طيب يا محمد، وعقبال سنين كتير نفضل فيها أصحاب وأخوات، وربنا يديمك في حياتي يا رب ❤️
+ </div>
+ <div class="ornament center">✦</div><div class="center"><div class="eyebrow">MISSION COMPLETE</div><h2>الملف اتقفل… بس مكانتك محفوظة ❤️</h2><p>ربنا يجعل سنتك الجديدة مليانة حاجات حلوة شبه قلبك.</p>
+ <button onclick="celebrate()">اضغط هنا للاحتفال 🎉</button><button class="ghost" onclick="go('intro')">إعادة فتح الملف</button></div>
+</section>
+<div class="footer">MADE WITH APPRECIATION · NOT FOR EVERYONE, JUST YOU</div>
+
+<div id="celebration" aria-hidden="true">
+ <canvas id="fireworks"></canvas>
+ <div class="cele-wrap">
+  <div class="cele-kicker">TONIGHT IS ALL ABOUT YOU</div>
+  <div class="cele-crown">✦</div>
+  <div class="cele-title">HAPPY<br>BIRTHDAY</div>
+  <div class="cele-name">MOHAMED</div>
+  <div class="cele-divider">✧ ✧ ✧</div>
+  <p class="cele-copy">سنة جديدة مليانة نجاح وفرحة وراحة بال،<br>وتفضل دايمًا غالي ومميز زي ما إنت ❤️</p>
+  <div class="cele-kicker">THE WORLD IS YOURS — ENJOY YOUR DAY</div>
+  <button class="cele-close" onclick="closeCelebration()">ارجع للرسالة ❤️</button>
+ </div>
+</div>
+
+</main>
+<script>
+const questions=[
+ {chapter:'CHAPTER 01 · THE PLOT TWIST',title:'مين كان متوقع؟ 😂',intro:'سؤال افتتاحي… والإجابة مش محتاجة تفكير كتير.',q:'إيه أكتر حاجة الجامعة عملتها صح من غير ما تقصد؟',a:['خلّتني أحضر محاضرات أكتر','عرّفتني على أخ وصاحب غالي','خلّتني أحب الامتحانات'],correct:1,ok:'أهو أخيرًا الجامعة عملت حاجة مفيدة 😂❤️'},
+ {chapter:'CHAPTER 02 · OFFICIAL TITLE',title:'نثبت اللقب في البطاقة 😎',intro:'اختار إجابتك بعناية، دي ترقية مش هزار.',q:'لو ليك لقب رسمي في حياتي، هيكون إيه؟',a:['زميل سابق في مشروع جماعي','أخويا الجدع وسندي','مسؤول النكد المعتمد'],correct:1,ok:'اللقب اتثبت خلاص… ومفيش استئناف ❤️'},
+ {chapter:'CHAPTER 03 · THE SECRET FORMULA',title:'شفرة الجدعنة 🔐',intro:'السؤال ده محتاج خبرة في الأصول.',q:'إيه اللي يخلي الواحد غالي بجد، مش مجرد معرفة؟',a:['الصور والستوريز','المواقف والوقفة وقت اللزوم','عدد الرسايل في اليوم'],correct:1,ok:'بالظبط… الجدعنة مواقف، مش كلام وخلاص.'},
+ {chapter:'CHAPTER 04 · FRIENDSHIP TEST',title:'اختبار الصداقة الرسمي 😂',intro:'ركز، دي نقطة مهمة في التقييم السنوي.',q:'لو أنا قلتلك «محتاجاك في موضوع»، المفروض تعمل إيه؟',a:['تسأل: الموضوع فيه أكل؟','تسمعني وتقف جنبي على قد ما تقدر','ترد بعد العيد الجاي'],correct:1,ok:'إجابة معتمدة… عشان الأخ الجدع بيبان في المواقف ❤️'},
+ {chapter:'CHAPTER 05 · THE BIRTHDAY DEAL',title:'آخر سؤال… وفيه مصلحة ليك 🎂',intro:'دي فرصتك تختار أمنية السنة الجديدة.',q:'السنة الجديدة دي المفروض تكون مليانة بإيه؟',a:['نجاح وراحة بال وحاجات تفرّح قلبك','مسؤوليات زيادة ومحاضرات أكتر','نكد مجاني طول السنة'],correct:0,ok:'اختيار ممتاز… وده أقل حاجة تتمناها لنفسك يا محمد ❤️'}
+];
+let current=0,locked=false;
+function startQuiz(){current=0;renderQuestion();go('quiz')}
+function renderQuestion(){
+ locked=false;let q=questions[current];
+ document.getElementById('chapter').textContent=q.chapter;
+ document.getElementById('qtitle').textContent=q.title;
+ document.getElementById('qintro').textContent=q.intro;
+ document.getElementById('qnumber').textContent='QUESTION 0'+(current+1)+' / 0'+questions.length;
+ document.getElementById('question').textContent=q.q;
+ document.getElementById('feedback').textContent='';
+ document.getElementById('progress').innerHTML=questions.map((_,i)=>'<span class="'+(i<=current?'on':'')+'"></span>').join('');
+ document.getElementById('answers').innerHTML=q.a.map((a,i)=>'<button class="option" onclick="answer('+i+')">'+String.fromCharCode(65+i)+' — '+a+'</button>').join('');
+}
+function answer(i){
+ if(locked)return;let q=questions[current],f=document.getElementById('feedback');
+ if(i!==q.correct){f.textContent='مش دي يا محمد 😂 جرّب تاني، لسه قدامك فرصة.';return}
+ locked=true;f.textContent=q.ok;
+ setTimeout(()=>{current++;if(current<questions.length)renderQuestion();else go('reveal')},1150);
+}
+function go(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));let el=document.getElementById(id);el.classList.remove('hidden');el.classList.add('fade');window.scrollTo({top:0,behavior:'smooth'})}
+
+let fireworkFrame=null,fireworkCtx=null,particles=[];
+function celebrate(){
+ const layer=document.getElementById('celebration');layer.classList.add('show');layer.setAttribute('aria-hidden','false');
+ const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');fireworkCtx=ctx;
+ canvas.width=window.innerWidth*devicePixelRatio;canvas.height=window.innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ particles=[];
+ for(let b=0;b<9;b++){
+  const x=80+Math.random()*(window.innerWidth-160),y=70+Math.random()*(window.innerHeight*.55);
+  const hue=[39,44,48,210][b%4];
+  for(let j=0;j<58;j++){const a=Math.PI*2*j/58,spd=1.1+Math.random()*3.3;particles.push({x,y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,life:65+Math.random()*35,max:100,hue,sz:1+Math.random()*1.8})}
+ }
+ let tick=0;
+ function draw(){
+  ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.992;p.vy*=.992;p.life--;
+   ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue},75%,${p.hue===210?80:72}%)`;
+   ctx.shadowBlur=12;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(p.x,p.y,p.sz,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;ctx.shadowBlur=0;
+  if(particles.length&&tick++<260)fireworkFrame=requestAnimationFrame(draw);else cancelAnimationFrame(fireworkFrame);
+ }
+ cancelAnimationFrame(fireworkFrame);draw();
+}
+function closeCelebration(){const layer=document.getElementById('celebration');layer.classList.remove('show');layer.setAttribute('aria-hidden','true');cancelAnimationFrame(fireworkFrame)}
+
+</script></body></html>
